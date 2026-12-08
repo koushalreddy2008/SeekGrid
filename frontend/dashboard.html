@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SEEK GRID</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Mini Algolia Logo">
+                    <span>SEEK GRID</span>
+                </a>
+            </div>
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="websites.html" class="nav-link">
+                    <span>🌐</span> Websites
+                </a>
+
+                <a href="documents.html" class="nav-link">
+                    <span>📄</span> Documents
+                </a>
+
+                <a href="playground.html" class="nav-link">
+                    <span>⌕</span> Search Playground
+                </a>
+
+                <a href="integration.html" class="nav-link">
+                    <span>⚙</span> Integration
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="index.html" class="nav-link">
+                    <span>←</span> Back to Website
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <!-- Top Navbar -->
+            <header class="dashboard-topbar">
+
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome back! Here's your search engine overview.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="user-avatar">A</span>
+                    <div class="user-info">
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard Content -->
+            <section class="dashboard-content">
+
+                <!-- Welcome Section -->
+                <div class="welcome-card">
+                    <div>
+                        <h1>Welcome to Mini Algolia 👋</h1>
+                        <p>Manage your websites, documents and search experience from one place.</p>
+                    </div>
+
+                    <a href="websites.html" class="primary-btn">
+                        + Add Website
+                    </a>
+                </div>
+
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🌐</div>
+                        <p>Total Websites</p>
+                        <h2 id="totalWebsites">0</h2>
+                        <small>Registered websites</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <p>Total Documents</p>
+                        <h2 id="totalDocuments">0</h2>
+                        <small>Indexed documents</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🔍</div>
+                        <p>Total Searches</p>
+                        <h2 id="totalSearches">0</h2>
+                        <small>Search requests</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⚡</div>
+                        <p>Search Status</p>
+                        <h2 class="status-active">Active</h2>
+                        <small>Engine status</small>
+                    </div>
+
+                </div>
+
+
+                <!-- Quick Actions -->
+                <div class="section-header">
+                    <h2>Quick Actions</h2>
+                </div>
+
+                <div class="quick-actions-grid">
+
+                    <a href="websites.html" class="action-card">
+                        <span class="action-icon">🌐</span>
+                        <h3>Add a Website</h3>
+                        <p>Register a website to start building its search index.</p>
+                    </a>
+
+                    <a href="documents.html" class="action-card">
+                        <span class="action-icon">📄</span>
+                        <h3>Manage Documents</h3>
+                        <p>Add, update and manage searchable documents.</p>
+                    </a>
+
+                    <a href="playground.html" class="action-card">
+                        <span class="action-icon">🔍</span>
+                        <h3>Test Search</h3>
+                        <p>Try queries and inspect search results.</p>
+                    </a>
+
+                    <a href="integration.html" class="action-card">
+                        <span class="action-icon">⚙️</span>
+                        <h3>Integrate Widget</h3>
+                        <p>Get the code to embed search on your website.</p>
+                    </a>
+
+                </div>
+
+
+                <!-- Recent Websites -->
+                <div class="section-header">
+                    <h2>Recent Websites</h2>
+                    <a href="websites.html">View All →</a>
+                </div>
+
+                <div class="dashboard-table-container">
+
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Website Name</th>
+                                <th>Website URL</th>
+                                <th>Documents</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentWebsitesTable">
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    No websites added yet.
+                                    <a href="websites.html">Add your first website</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+
+                <!-- Getting Started -->
+                <div class="getting-started-card">
+                    <div>
+                        <h2>Getting Started with Mini Algolia</h2>
+                        <p>Follow these steps to set up your search engine.</p>
+                    </div>
+
+                    <ol>
+                        <li>Register your website.</li>
+                        <li>Add documents to your search index.</li>
+                        <li>Test search in the playground.</li>
+                        <li>Copy the integration code to your website.</li>
+                    </ol>
+
+                    <a href="websites.html" class="primary-btn">
+                        Get Started →
+                    </a>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>
