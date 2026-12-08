@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Playground | SEEK GRID</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Mini Algolia Logo">
+                    <span>Mini Algolia</span>
+                </a>
+            </div>
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="websites.html" class="nav-link">
+                    <span>🌐</span> Websites
+                </a>
+
+                <a href="documents.html" class="nav-link">
+                    <span>📄</span> Documents
+                </a>
+
+                <a href="playground.html" class="nav-link active">
+                    <span>⌕</span> Search Playground
+                </a>
+
+                <a href="integration.html" class="nav-link">
+                    <span>⚙</span> Integration
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="index.html" class="nav-link">
+                    <span>←</span> Back to Website
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <!-- Top Navbar -->
+            <header class="dashboard-topbar">
+
+                <div>
+                    <h2>Search Playground</h2>
+                    <p>Test your search engine and analyze its results.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="user-avatar">A</span>
+                    <div class="user-info">
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Page Content -->
+            <section class="dashboard-content">
+
+                <!-- Heading -->
+                <div class="welcome-card">
+                    <div>
+                        <h1>Test Your Search Engine 🔍</h1>
+                        <p>Search through your indexed documents and inspect the results.</p>
+                    </div>
+                </div>
+
+
+                <!-- Search Configuration -->
+                <div class="form-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Search Configuration</h2>
+                            <p>Choose the website and search settings.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="playgroundWebsite">Select Website</label>
+
+                        <select id="playgroundWebsite">
+                            <option value="">Select a website</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rankingAlgorithm">Ranking Algorithm</label>
+
+                        <select id="rankingAlgorithm">
+                            <option value="bm25">BM25 Ranking</option>
+                            <option value="tfidf">TF-IDF Ranking</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resultLimit">Maximum Results</label>
+
+                        <select id="resultLimit">
+                            <option value="5">5 Results</option>
+                            <option value="10" selected>10 Results</option>
+                            <option value="20">20 Results</option>
+                            <option value="50">50 Results</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <!-- Search Box -->
+                <div class="search-playground-card">
+
+                    <h2>Try a Search Query</h2>
+
+                    <p>Enter a keyword or phrase to search your indexed documents.</p>
+
+                    <form id="playgroundSearchForm">
+
+                        <div class="playground-search-box">
+
+                            <input type="search" id="playgroundSearchInput"
+                                placeholder="Try searching for products, technology, services..." autocomplete="off"
+                                required>
+
+                            <button type="submit" class="primary-btn" id="playgroundSearchBtn">
+                                Search
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <!-- Autocomplete Suggestions -->
+                    <div class="autocomplete-container" id="autocompleteContainer" hidden>
+
+                        <p>Suggestions</p>
+
+                        <ul id="autocompleteList">
+                        </ul>
+
+                    </div>
+
+
+                    <!-- Typo Correction -->
+                    <div class="typo-correction" id="typoCorrection" hidden>
+                        Did you mean:
+                        <button type="button" id="correctedQueryBtn"></button>
+                    </div>
+
+                </div>
+
+
+                <!-- Search Statistics -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <p>Results Found</p>
+                        <h2 id="resultsFound">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⚡</div>
+                        <p>Search Time</p>
+                        <h2 id="searchTime">0 ms</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <p>Algorithm</p>
+                        <h2 id="usedAlgorithm">BM25</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Results Header -->
+                <div class="section-header">
+
+                    <div>
+                        <h2>Search Results</h2>
+                        <p id="searchResultMessage">Your search results will appear here.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Results Container -->
+                <div class="search-results-container" id="searchResults">
+
+                    <div class="empty-state">
+                        <h3>No Search Performed</h3>
+                        <p>Enter a query above to see matching documents.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Search Features -->
+                <div class="getting-started-card">
+
+                    <h2>Search Engine Features</h2>
+
+                    <ol>
+                        <li><strong>Inverted Index:</strong> Quickly finds documents containing query terms.</li>
+                        <li><strong>BM25 Ranking:</strong> Ranks documents based on their relevance.</li>
+                        <li><strong>Trie Autocomplete:</strong> Suggests search terms as users type.</li>
+                        <li><strong>Typo Correction:</strong> Helps users find results despite spelling mistakes.</li>
+                        <li><strong>Top-K Retrieval:</strong> Efficiently returns the highest-ranked results.</li>
+                    </ol>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="js/playground.js"></script>
+
+</body>
+
+</html>
