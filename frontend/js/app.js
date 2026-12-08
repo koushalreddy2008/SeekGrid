@@ -163,7 +163,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // Button click
+    // Button click small change 
     searchButton.addEventListener("click", performSearch);
 
     // Press Enter to search
@@ -177,4 +177,5 @@ document.addEventListener("DOMContentLoaded", function () {
 
     console.log("SEEK GRID search initialized successfully!");
 
+    
 });
