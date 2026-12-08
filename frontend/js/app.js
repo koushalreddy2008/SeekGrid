@@ -1,223 +1,180 @@
 
 /* =====================================
-   SEEK GRID - Landing Page JavaScript
-   File: js/app.js
+   SEEK GRID
+   Landing Page JavaScript
+   File: frontend/js/app.js
 ===================================== */
 
 "use strict";
 
-// Landing page demo data
+// Sample search documents
 const demoDocuments = [
     {
         title: "Introduction to Programming",
         description: "Learn programming fundamentals, algorithms and data structures.",
-        category: "Programming",
-        score: 9.8
+        category: "Programming"
     },
     {
         title: "Advanced Search Algorithms",
         description: "Explore inverted indexes, ranking and intelligent searching.",
-        category: "Algorithms",
-        score: 9.6
+        category: "Algorithms"
     },
     {
         title: "Data Structures Explained",
         description: "Understand arrays, linked lists, trees, graphs and hash tables.",
-        category: "DSA",
-        score: 9.4
+        category: "DSA"
     },
     {
         title: "Information Retrieval System",
         description: "Learn how modern search engines retrieve relevant documents.",
-        category: "Search",
-        score: 9.2
+        category: "Search"
     },
     {
         title: "Web Development Guide",
         description: "Build modern websites using HTML, CSS and JavaScript.",
-        category: "Development",
-        score: 9.0
+        category: "Development"
     }
 ];
 
 
-// Show notification
-function showNotification(message) {
+/* =====================================
+   1. Search Function
+===================================== */
 
-    let notification = document.getElementById("notification");
+function performSearch() {
 
-    if (!notification) {
-
-        notification = document.createElement("div");
-
-        notification.id = "notification";
-
-        notification.style.cssText = `
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            padding: 14px 22px;
-            background: #635bff;
-            color: white;
-            border-radius: 10px;
-            z-index: 9999;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
-        `;
-
-        document.body.appendChild(notification);
-    }
-
-    notification.textContent = message;
-    notification.style.display = "block";
-
-    clearTimeout(notification.timer);
-
-    notification.timer = setTimeout(() => {
-        notification.style.display = "none";
-    }, 2500);
-}
-
-
-// Landing page search
-function performDemoSearch(event) {
-
-    event.preventDefault();
-
-    const searchInput = document.querySelector("#demoSearchInput");
-    const resultsContainer = document.querySelector("#demoResults");
+    const searchInput = document.getElementById("demoSearch");
+    const resultsContainer = document.getElementById("demoResults");
 
     if (!searchInput || !resultsContainer) {
+        console.error("Search elements not found!");
         return;
     }
 
     const query = searchInput.value.trim().toLowerCase();
 
-    if (!query) {
-        showNotification("Please enter a search query.");
+    if (query.length === 0) {
+
+        resultsContainer.textContent = "Please enter something to search.";
+
         return;
     }
 
     const keywords = query.split(/\s+/);
 
-    const results = demoDocuments
-        .map(document => {
+    // Calculate simple relevance scores
+    const results = demoDocuments.map(doc => {
 
-            const searchableText = (
-                document.title + " " +
-                document.description + " " +
-                document.category
-            ).toLowerCase();
+        const title = doc.title.toLowerCase();
+        const description = doc.description.toLowerCase();
+        const category = doc.category.toLowerCase();
 
-            const score = keywords.reduce((total, keyword) => {
+        let score = 0;
 
-                if (document.title.toLowerCase().includes(keyword)) {
-                    return total + 3;
-                }
+        keywords.forEach(keyword => {
 
-                if (searchableText.includes(keyword)) {
-                    return total + 1;
-                }
+            if (title.includes(keyword)) {
+                score += 3;
+            }
 
-                return total;
+            if (description.includes(keyword)) {
+                score += 2;
+            }
 
-            }, 0);
+            if (category.includes(keyword)) {
+                score += 2;
+            }
 
-            return {
-                ...document,
-                matchScore: score
-            };
+        });
 
-        })
-        .filter(document => document.matchScore > 0)
-        .sort((a, b) => b.matchScore - a.matchScore);
+        return {
+            ...doc,
+            score: score
+        };
 
-    displayDemoResults(results, resultsContainer);
+    });
+
+    // Keep matching documents only
+    const filteredResults = results
+        .filter(doc => doc.score > 0)
+        .sort((a, b) => b.score - a.score);
+
+    displayResults(filteredResults, resultsContainer);
 }
 
 
-// Display demo results
-function displayDemoResults(results, container) {
+/* =====================================
+   2. Display Search Results
+===================================== */
 
-    container.innerHTML = "";
+function displayResults(results, container) {
+
+    container.replaceChildren();
 
     if (results.length === 0) {
 
-        container.innerHTML = `
-            <div class="demo-result">
-                <h3>No results found</h3>
-                <p>Try another search keyword.</p>
-            </div>
-        `;
+        const message = document.createElement("p");
+
+        message.textContent = "No results found. Try another keyword.";
+
+        container.appendChild(message);
 
         return;
     }
 
-    results.forEach(document => {
+    results.forEach(doc => {
 
-        const resultCard = document.createElement("div");
+        const card = document.createElement("div");
 
-        resultCard.className = "demo-result";
+        card.className = "demo-result";
 
         const title = document.createElement("h3");
-        title.textContent = document.title;
+        title.textContent = doc.title;
 
         const description = document.createElement("p");
-        description.textContent = document.description;
+        description.textContent = doc.description;
 
         const category = document.createElement("small");
-        category.textContent =
-            `${document.category} | Relevance: ${document.score}`;
+        category.textContent = "Category: " + doc.category;
 
-        resultCard.append(title, description, category);
+        const score = document.createElement("p");
+        score.textContent = "Relevance Score: " + doc.score;
 
-        container.appendChild(resultCard);
+        card.append(title, description, category, score);
+
+        container.appendChild(card);
+
     });
 }
 
 
-// Smooth scrolling
-function initializeSmoothScrolling() {
+/* =====================================
+   3. Search Button Event
+===================================== */
 
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-
-        link.addEventListener("click", function (event) {
-
-            const target = document.querySelector(
-                this.getAttribute("href")
-            );
-
-            if (target) {
-
-                event.preventDefault();
-
-                target.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-            }
-        });
-    });
-}
-
-
-// Search form initialization
-function initializeSearch() {
-
-    const searchForm = document.querySelector("#demoSearchForm");
-
-    if (searchForm) {
-        searchForm.addEventListener("submit", performDemoSearch);
-    }
-}
-
-
-// Initialize application
 document.addEventListener("DOMContentLoaded", function () {
 
-    initializeSearch();
+    const searchButton = document.getElementById("demoSearchBtn");
 
-    initializeSmoothScrolling();
+    const searchInput = document.getElementById("demoSearch");
 
-    console.log("SEEK GRID landing page loaded successfully.");
+    if (!searchButton || !searchInput) {
+        console.error("Search button or input is missing!");
+        return;
+    }
+
+    // Button click
+    searchButton.addEventListener("click", performSearch);
+
+    // Press Enter to search
+    searchInput.addEventListener("keydown", function (event) {
+
+        if (event.key === "Enter") {
+            performSearch();
+        }
+
+    });
+
+    console.log("SEEK GRID search initialized successfully!");
 
 });
