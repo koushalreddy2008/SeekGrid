@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents | Mini Algolia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Mini Algolia Logo">
+                    <span>Mini Algolia</span>
+                </a>
+            </div>
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="websites.html" class="nav-link">
+                    <span>🌐</span> Websites
+                </a>
+
+                <a href="documents.html" class="nav-link active">
+                    <span>📄</span> Documents
+                </a>
+
+                <a href="playground.html" class="nav-link">
+                    <span>⌕</span> Search Playground
+                </a>
+
+                <a href="integration.html" class="nav-link">
+                    <span>⚙</span> Integration
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="index.html" class="nav-link">
+                    <span>←</span> Back to Website
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <!-- Top Navbar -->
+            <header class="dashboard-topbar">
+
+                <div>
+                    <h2>Documents</h2>
+                    <p>Add and manage documents in your search index.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="user-avatar">A</span>
+                    <div class="user-info">
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Page Content -->
+            <section class="dashboard-content">
+
+                <!-- Welcome Section -->
+                <div class="welcome-card">
+                    <div>
+                        <h1>Document Management</h1>
+                        <p>Manage the content that SEEK GRID uses to deliver search results.</p>
+                    </div>
+
+                    <button type="button" class="primary-btn" id="openAddDocumentBtn">
+                        + Add Document
+                    </button>
+                </div>
+
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <p>Total Documents</p>
+                        <h2 id="totalDocumentCount">0</h2>
+                        <small>All stored documents</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <p>Indexed Documents</p>
+                        <h2 id="indexedDocumentCount">0</h2>
+                        <small>Ready for searching</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <p>Pending Documents</p>
+                        <h2 id="pendingDocumentCount">0</h2>
+                        <small>Waiting to be indexed</small>
+                    </div>
+
+                </div>
+
+
+                <!-- Add Document Form -->
+                <div class="form-card" id="addDocumentSection">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Add New Document</h2>
+                            <p>Enter document information to add it to your search index.</p>
+                        </div>
+                    </div>
+
+                    <form id="addDocumentForm">
+
+                        <div class="form-group">
+                            <label for="documentWebsite">Select Website</label>
+
+                            <select id="documentWebsite" name="documentWebsite" required>
+                                <option value="">Select a website</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="documentTitle">Document Title</label>
+
+                            <input type="text" id="documentTitle" name="documentTitle"
+                                placeholder="Enter document title" required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="documentUrl">Document URL</label>
+
+                            <input type="url" id="documentUrl" name="documentUrl"
+                                placeholder="https://example.com/page">
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="documentContent">Document Content</label>
+
+                            <textarea id="documentContent" name="documentContent" rows="6"
+                                placeholder="Enter the content that users should be able to search..."
+                                required></textarea>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="documentTags">Tags</label>
+
+                            <input type="text" id="documentTags" name="documentTags"
+                                placeholder="technology, products, services">
+
+                            <small>Separate multiple tags with commas.</small>
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button type="reset" class="secondary-btn" id="cancelDocumentBtn">
+                                Clear Form
+                            </button>
+
+                            <button type="submit" class="primary-btn">
+                                Add Document
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Document Filters -->
+                <div class="section-header">
+
+                    <div>
+                        <h2>All Documents</h2>
+                        <p>View and manage your indexed content.</p>
+                    </div>
+
+                    <div class="search-filter">
+
+                        <input type="search" id="documentSearch" placeholder="Search documents...">
+
+                        <select id="documentWebsiteFilter">
+                            <option value="">All Websites</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Documents Table -->
+                <div class="dashboard-table-container">
+
+                    <table class="dashboard-table">
+
+                        <thead>
+                            <tr>
+                                <th>Document Title</th>
+                                <th>Website</th>
+                                <th>URL</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="documentsTableBody">
+
+                            <tr id="emptyDocumentRow">
+                                <td colspan="5" class="empty-state">
+                                    No documents added yet.
+                                    Add your first document to get started.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Indexing Information -->
+                <div class="getting-started-card">
+
+                    <h2>How Document Indexing Works</h2>
+
+                    <p>
+                        Mini Algolia processes document content and prepares it
+                        for fast retrieval using its C++ search engine.
+                    </p>
+
+                    <ol>
+                        <li>Choose the website to which the document belongs.</li>
+                        <li>Add the document title, URL and content.</li>
+                        <li>The backend sends the document to the C++ indexing engine.</li>
+                        <li>The engine tokenizes the content and updates the inverted index.</li>
+                        <li>The document becomes available in Search Playground.</li>
+                    </ol>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="js/documents.js"></script>
+
+</body>
+
+</html>
