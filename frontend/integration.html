@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integration | Mini Algolia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Mini Algolia Logo">
+                    <span>Mini Algolia</span>
+                </a>
+            </div>
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="websites.html" class="nav-link">
+                    <span>🌐</span> Websites
+                </a>
+
+                <a href="documents.html" class="nav-link">
+                    <span>📄</span> Documents
+                </a>
+
+                <a href="playground.html" class="nav-link">
+                    <span>⌕</span> Search Playground
+                </a>
+
+                <a href="integration.html" class="nav-link active">
+                    <span>⚙</span> Integration
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="index.html" class="nav-link">
+                    <span>←</span> Back to Website
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <!-- Top Navbar -->
+            <header class="dashboard-topbar">
+
+                <div>
+                    <h2>Integration</h2>
+                    <p>Connect Mini Algolia search to your website.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="user-avatar">A</span>
+                    <div class="user-info">
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Page Content -->
+            <section class="dashboard-content">
+
+                <!-- Welcome Section -->
+                <div class="welcome-card">
+                    <div>
+                        <h1>Integrate SEEK GRID 🚀</h1>
+                        <p>Add a powerful search experience to your website with a small JavaScript snippet.</p>
+                    </div>
+                </div>
+
+
+                <!-- Website Selection -->
+                <div class="form-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Select Your Website</h2>
+                            <p>Choose the website where you want to install the search widget.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="integrationWebsite">Website</label>
+
+                        <select id="integrationWebsite" required>
+                            <option value="">Select a website</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="integrationApiKey">Website API Key</label>
+
+                        <input type="text" id="integrationApiKey" placeholder="Your website API key will appear here"
+                            readonly>
+                    </div>
+
+                </div>
+
+
+                <!-- Integration Steps -->
+                <div class="getting-started-card">
+
+                    <h2>How to Integrate</h2>
+
+                    <ol>
+                        <li>Select the website you want to connect.</li>
+                        <li>Copy the JavaScript code below.</li>
+                        <li>Paste it into your website's HTML file.</li>
+                        <li>Place the search container wherever you want the search box to appear.</li>
+                        <li>Save your changes and test your search widget.</li>
+                    </ol>
+
+                </div>
+
+
+                <!-- Embed Code -->
+                <div class="form-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>JavaScript Embed Code</h2>
+                            <p>Copy this snippet and add it to your website.</p>
+                        </div>
+                    </div>
+
+                    <div class="code-header">
+                        <span>HTML</span>
+
+                        <button type="button" class="secondary-btn" id="copyEmbedCodeBtn">
+                            Copy Code
+                        </button>
+                    </div>
+
+                    <pre class="code-block"><code id="embedCode">&lt;!-- SEEK GRID Search --&gt;
+&lt;div id="mini-algolia-search"&gt;&lt;/div&gt;
+
+&lt;script
+    src="YOUR_WIDGET_SCRIPT_URL"
+    data-website-key="YOUR_WEBSITE_API_KEY"&gt;
+&lt;/script&gt;</code></pre>
+
+                </div>
+
+
+                <!-- API Information -->
+                <div class="form-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>API Information</h2>
+                            <p>Use these details when connecting your website to the backend.</p>
+                        </div>
+                    </div>
+
+                    <div class="api-info-item">
+                        <strong>Search API Endpoint</strong>
+                        <code id="searchApiEndpoint">YOUR_BACKEND_URL/api/search</code>
+                    </div>
+
+                    <div class="api-info-item">
+                        <strong>HTTP Method</strong>
+                        <span>POST</span>
+                    </div>
+
+                    <div class="api-info-item">
+                        <strong>Content Type</strong>
+                        <code>application/json</code>
+                    </div>
+
+                    <div class="api-info-item">
+                        <strong>Request Example</strong>
+
+                        <pre class="code-block"><code>{
+    "websiteKey": "YOUR_WEBSITE_API_KEY",
+    "query": "example search",
+    "limit": 10
+}</code></pre>
+                    </div>
+
+                </div>
+
+
+                <!-- Integration Status -->
+                <div class="getting-started-card">
+
+                    <h2>Integration Status</h2>
+
+                    <p id="integrationStatus">
+                        Select a website to view its integration status.
+                    </p>
+
+                    <span class="status-badge" id="integrationStatusBadge">
+                        Not Connected
+                    </span>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="js/integration.js"></script>
+
+</body>
+
+</html>
