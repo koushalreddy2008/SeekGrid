@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Websites | SEEK GRID</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Mini Algolia Logo">
+                    <span>SEEK GRID</span>
+                </a>
+            </div>
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="websites.html" class="nav-link active">
+                    <span>🌐</span> Websites
+                </a>
+
+                <a href="documents.html" class="nav-link">
+                    <span>📄</span> Documents
+                </a>
+
+                <a href="playground.html" class="nav-link">
+                    <span>⌕</span> Search Playground
+                </a>
+
+                <a href="integration.html" class="nav-link">
+                    <span>⚙</span> Integration
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="index.html" class="nav-link">
+                    <span>←</span> Back to Website
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <!-- Top Navbar -->
+            <header class="dashboard-topbar">
+
+                <div>
+                    <h2>Websites</h2>
+                    <p>Register and manage websites connected to SEEK GRID.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="user-avatar">A</span>
+                    <div class="user-info">
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Page Content -->
+            <section class="dashboard-content">
+
+                <!-- Page Heading -->
+                <div class="welcome-card">
+                    <div>
+                        <h1>Manage Websites</h1>
+                        <p>Add your websites to create separate search indexes for each one.</p>
+                    </div>
+
+                    <button class="primary-btn" id="openAddWebsiteBtn" type="button">
+                        + Add Website
+                    </button>
+                </div>
+
+
+                <!-- Website Statistics -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🌐</div>
+                        <p>Total Websites</p>
+                        <h2 id="websiteCount">0</h2>
+                        <small>Registered websites</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🟢</div>
+                        <p>Active Websites</p>
+                        <h2 id="activeWebsiteCount">0</h2>
+                        <small>Currently active</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <p>Total Documents</p>
+                        <h2 id="websiteDocumentCount">0</h2>
+                        <small>Across all websites</small>
+                    </div>
+
+                </div>
+
+
+                <!-- Add Website Form -->
+                <div class="form-card" id="addWebsiteSection">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Add New Website</h2>
+                            <p>Enter the details of the website you want to connect.</p>
+                        </div>
+                    </div>
+
+                    <form id="addWebsiteForm">
+
+                        <div class="form-group">
+                            <label for="websiteName">Website Name</label>
+                            <input type="text" id="websiteName" name="websiteName"
+                                placeholder="Example: My E-commerce Store" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="websiteUrl">Website URL</label>
+                            <input type="url" id="websiteUrl" name="websiteUrl" placeholder="https://example.com"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="websiteDescription">Description</label>
+                            <textarea id="websiteDescription" name="websiteDescription" rows="3"
+                                placeholder="Briefly describe this website..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="secondary-btn" id="cancelWebsiteBtn">
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="primary-btn">
+                                Add Website
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Website List -->
+                <div class="section-header">
+                    <div>
+                        <h2>Your Websites</h2>
+                        <p>All websites registered with your search engine.</p>
+                    </div>
+
+                    <div class="search-filter">
+                        <input type="search" id="websiteSearch" placeholder="Search websites...">
+                    </div>
+                </div>
+
+
+                <!-- Websites Table -->
+                <div class="dashboard-table-container">
+
+                    <table class="dashboard-table">
+
+                        <thead>
+                            <tr>
+                                <th>Website</th>
+                                <th>URL</th>
+                                <th>Documents</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="websitesTableBody">
+
+                            <tr id="emptyWebsiteRow">
+                                <td colspan="5" class="empty-state">
+                                    No websites added yet.
+                                    Use the Add Website button to register your first website.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Information Card -->
+                <div class="getting-started-card">
+
+                    <h2>How Website Indexing Works</h2>
+
+                    <ol>
+                        <li>Add your website name and URL.</li>
+                        <li>Connect documents to that website.</li>
+                        <li>Mini Algolia processes and indexes the documents.</li>
+                        <li>Your website can now use its own search experience.</li>
+                    </ol>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="js/websites.js"></script>
+
+</body>
+
+</html>
