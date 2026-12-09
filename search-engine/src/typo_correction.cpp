@@ -5,114 +5,77 @@
 #include <algorithm>
 #include <unordered_set>
 
+using namespace std;
+
 
 // ========================================
 // LEVENSHTEIN DISTANCE
 // ========================================
 
-std::size_t TypoCorrection::levenshteinDistance(
-    const std::string& first,
-    const std::string& second
+size_t TypoCorrection::levenshteinDistance(
+    const string& first,
+    const string& second
 ) {
 
-
-    std::size_t m = first.size();
-
-    std::size_t n = second.size();
-
+    size_t m = first.size();
+    size_t n = second.size();
 
     // If the first string is empty,
     // all characters must be inserted.
-
     if (m == 0) {
         return n;
     }
 
-
     // If the second string is empty,
     // all characters must be deleted.
-
     if (n == 0) {
         return m;
     }
 
-
     // Previous DP row.
-
-    std::vector<std::size_t> previous(n + 1);
-
+    vector<size_t> previous(n + 1);
 
     // Current DP row.
-
-    std::vector<std::size_t> current(n + 1);
-
+    vector<size_t> current(n + 1);
 
     // Base case.
-
-    for (std::size_t j = 0; j <= n; j++) {
-
+    for (size_t j = 0; j <= n; j++) {
         previous[j] = j;
-
     }
 
-
     // Fill DP table row by row.
-
-    for (std::size_t i = 1; i <= m; i++) {
-
+    for (size_t i = 1; i <= m; i++) {
 
         current[0] = i;
 
-
-        for (std::size_t j = 1; j <= n; j++) {
-
+        for (size_t j = 1; j <= n; j++) {
 
             // No operation is needed if
             // both characters are equal.
-
-            std::size_t cost =
+            size_t cost =
                 (first[i - 1] == second[j - 1])
                 ? 0 : 1;
 
-
             // Three possible operations.
+            size_t deletion = previous[j] + 1;
 
-            std::size_t deletion =
-                previous[j] + 1;
+            size_t insertion = current[j - 1] + 1;
 
-
-            std::size_t insertion =
-                current[j - 1] + 1;
-
-
-            std::size_t substitution =
-                previous[j - 1] + cost;
-
+            size_t substitution = previous[j - 1] + cost;
 
             // Choose the minimum operation cost.
-
-            current[j] = std::min({
-
+            current[j] = min({
                 deletion,
-
                 insertion,
-
                 substitution
-
             });
-
         }
 
-
         // Move current row into previous row.
-
         previous.swap(current);
-
     }
 
-
     return previous[n];
-
 }
 
 
@@ -120,113 +83,82 @@ std::size_t TypoCorrection::levenshteinDistance(
 // SUGGEST CORRECTIONS
 // ========================================
 
-std::vector<
-    std::pair<std::string, std::size_t>
->
+vector<pair<string, size_t>>
 TypoCorrection::suggestCorrections(
 
-    const std::string& query,
+    const string& query,
 
-    const std::vector<std::string>& vocabulary,
+    const vector<string>& vocabulary,
 
-    std::size_t maxDistance,
+    size_t maxDistance,
 
-    std::size_t maxSuggestions
+    size_t maxSuggestions
 
 ) {
 
-
-    std::vector<
-        std::pair<std::string, std::size_t>
-    > suggestions;
-
+    vector<pair<string, size_t>> suggestions;
 
     if (maxSuggestions == 0) {
         return suggestions;
     }
 
-
-    std::string normalizedQuery =
+    string normalizedQuery =
         Tokenizer::normalizeToken(query);
-
 
     if (normalizedQuery.empty()) {
         return suggestions;
     }
 
-
-    std::unordered_set<std::string> visited;
-
+    unordered_set<string> visited;
 
     // Compare the query with every vocabulary word.
-
-    for (const std::string& word : vocabulary) {
-
+    for (const string& word : vocabulary) {
 
         if (word == normalizedQuery) {
             continue;
         }
 
-
         // Avoid duplicate suggestions.
-
         if (!visited.insert(word).second) {
             continue;
         }
 
-
-        std::size_t distance =
+        size_t distance =
             levenshteinDistance(
                 normalizedQuery,
                 word
             );
 
-
         // Keep words within the allowed distance.
-
         if (distance <= maxDistance) {
 
             suggestions.push_back({
                 word,
                 distance
             });
-
         }
-
     }
-
 
     // Sort by edit distance first.
     // Alphabetical order breaks ties.
-
-    std::sort(
+    sort(
         suggestions.begin(),
         suggestions.end(),
 
         [](const auto& a, const auto& b) {
 
             if (a.second != b.second) {
-
                 return a.second < b.second;
-
             }
 
             return a.first < b.first;
-
         }
-
     );
 
-
     // Limit the number of suggestions.
-
     if (suggestions.size() > maxSuggestions) {
-
         suggestions.resize(maxSuggestions);
-
     }
 
-
     return suggestions;
-
 }
