@@ -6,28 +6,40 @@ document.addEventListener("DOMContentLoaded", function () {
     // 1. HTML ELEMENTS
     // ==========================================
 
-    const websiteForm = document.getElementById("websiteForm");
-    const websiteName = document.getElementById("websiteName");
-    const websiteURL = document.getElementById("websiteURL");
+    const addWebsiteForm = document.getElementById("addWebsiteForm");
 
-    const websitesTable = document.getElementById("websitesTable");
+    const websiteName = document.getElementById("websiteName");
+    const websiteUrl = document.getElementById("websiteUrl");
+    const websiteDescription = document.getElementById("websiteDescription");
+
+    const websitesTableBody = document.getElementById("websitesTableBody");
+
     const websiteSearch = document.getElementById("websiteSearch");
-    const totalWebsites = document.getElementById("totalWebsites");
+
+    const websiteCount = document.getElementById("websiteCount");
+    const activeWebsiteCount = document.getElementById("activeWebsiteCount");
+    const websiteDocumentCount = document.getElementById("websiteDocumentCount");
+
+    const addWebsiteSection = document.getElementById("addWebsiteSection");
+    const openAddWebsiteBtn = document.getElementById("openAddWebsiteBtn");
+    const cancelWebsiteBtn = document.getElementById("cancelWebsiteBtn");
 
 
     // ==========================================
     // 2. LOCAL STORAGE
     // ==========================================
 
-    const STORAGE_KEY = "seekgrid_websites";
+    const WEBSITE_KEY = "seekgrid_websites";
+    const DOCUMENT_KEY = "seekgrid_documents";
 
-    function getWebsites() {
+
+    function getData(key) {
 
         try {
 
-            return JSON.parse(
-                localStorage.getItem(STORAGE_KEY) || "[]"
-            );
+            const data = JSON.parse(localStorage.getItem(key) || "[]");
+
+            return Array.isArray(data) ? data : [];
 
         } catch (error) {
 
@@ -38,59 +50,58 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    function saveWebsites(websites) {
-
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(websites)
-        );
-    }
-
-
-    // ==========================================
-    // 3. WEBSITE VALIDATION
-    // ==========================================
-
-    function validateURL(url) {
+    function saveData(key, data) {
 
         try {
 
-            const parsedURL = new URL(url);
-
-            return ["http:", "https:"].includes(parsedURL.protocol);
+            localStorage.setItem(key, JSON.stringify(data));
 
         } catch (error) {
 
-            return false;
+            console.error("Unable to save data:", error);
         }
     }
 
 
     // ==========================================
-    // 4. DISPLAY WEBSITES
+    // 3. WEBSITE STATISTICS
+    // ==========================================
+
+    function updateStatistics() {
+
+        const websites = getData(WEBSITE_KEY);
+        const documents = getData(DOCUMENT_KEY);
+
+        websiteCount.textContent = websites.length;
+
+        activeWebsiteCount.textContent = websites.filter(function (website) {
+
+            return website.status === "Active";
+
+        }).length;
+
+        websiteDocumentCount.textContent = documents.length;
+    }
+
+
+    // ==========================================
+    // 4. DISPLAY WEBSITE TABLE
     // ==========================================
 
     function displayWebsites(searchText = "") {
 
-        const websites = getWebsites();
+        const websites = getData(WEBSITE_KEY);
 
-        websitesTable.replaceChildren();
+        websitesTableBody.replaceChildren();
 
         const filteredWebsites = websites.filter(function (website) {
 
             const name = (website.name || "").toLowerCase();
-
             const url = (website.url || "").toLowerCase();
 
             return name.includes(searchText.toLowerCase()) ||
                 url.includes(searchText.toLowerCase());
         });
-
-
-        if (totalWebsites) {
-
-            totalWebsites.textContent = websites.length;
-        }
 
 
         if (filteredWebsites.length === 0) {
@@ -100,16 +111,17 @@ document.addEventListener("DOMContentLoaded", function () {
             const cell = document.createElement("td");
 
             cell.colSpan = 5;
-
             cell.className = "empty-state";
 
             cell.textContent = websites.length === 0
-                ? "No websites added yet."
+                ? "No websites added yet. Use the Add Website button to register your first website."
                 : "No matching websites found.";
 
             row.appendChild(cell);
 
-            websitesTable.appendChild(row);
+            websitesTableBody.appendChild(row);
+
+            updateStatistics();
 
             return;
         }
@@ -120,11 +132,25 @@ document.addEventListener("DOMContentLoaded", function () {
             const row = document.createElement("tr");
 
 
-            // Website name
+            // Website name and description
 
             const nameCell = document.createElement("td");
 
-            nameCell.textContent = website.name;
+            const name = document.createElement("strong");
+
+            name.textContent = website.name || "Unnamed Website";
+
+            nameCell.appendChild(name);
+
+
+            if (website.description) {
+
+                const description = document.createElement("p");
+
+                description.textContent = website.description;
+
+                nameCell.appendChild(description);
+            }
 
 
             // Website URL
@@ -133,15 +159,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const urlLink = document.createElement("a");
 
-            urlLink.textContent = website.url;
+            urlLink.textContent = website.url || "N/A";
 
-            urlLink.href = website.url;
+            urlLink.href = website.url || "#";
 
             urlLink.target = "_blank";
 
             urlLink.rel = "noopener noreferrer";
 
             urlCell.appendChild(urlLink);
+
+
+            // Document count
+
+            const documentCell = document.createElement("td");
+
+            const documents = getData(DOCUMENT_KEY);
+
+            const count = documents.filter(function (doc) {
+
+                return String(doc.websiteId) === String(website.id);
+
+            }).length;
+
+            documentCell.textContent = count;
 
 
             // Website status
@@ -157,39 +198,22 @@ document.addEventListener("DOMContentLoaded", function () {
             statusCell.appendChild(status);
 
 
-            // Website documents
-
-            const documentCell = document.createElement("td");
-
-            const documents = JSON.parse(
-                localStorage.getItem("seekgrid_documents") || "[]"
-            );
-
-            const websiteDocuments = documents.filter(function (doc) {
-
-                return String(doc.websiteId) === String(website.id);
-            });
-
-            documentCell.textContent = websiteDocuments.length;
-
-
-            // Delete button
+            // Actions
 
             const actionCell = document.createElement("td");
 
             const deleteButton = document.createElement("button");
 
-            deleteButton.textContent = "Delete";
-
-            deleteButton.className = "delete-btn";
-
             deleteButton.type = "button";
+
+            deleteButton.className = "secondary-btn";
+
+            deleteButton.textContent = "Delete";
 
             deleteButton.addEventListener("click", function () {
 
                 deleteWebsite(website.id);
             });
-
 
             actionCell.appendChild(deleteButton);
 
@@ -204,14 +228,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 actionCell
             );
 
-            websitesTable.appendChild(row);
+            websitesTableBody.appendChild(row);
 
         });
+
+
+        updateStatistics();
     }
 
 
     // ==========================================
-    // 5. ADD WEBSITE
+    // 5. ADD NEW WEBSITE
     // ==========================================
 
     function addWebsite(event) {
@@ -219,8 +246,8 @@ document.addEventListener("DOMContentLoaded", function () {
         event.preventDefault();
 
         const name = websiteName.value.trim();
-
-        let url = websiteURL.value.trim();
+        const url = websiteUrl.value.trim();
+        const description = websiteDescription.value.trim();
 
 
         if (!name || !url) {
@@ -231,15 +258,15 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // Add https:// if the user does not enter it.
+        // Validate URL
 
-        if (!/^https?:\/\//i.test(url)) {
+        let parsedURL;
 
-            url = "https://" + url;
-        }
+        try {
 
+            parsedURL = new URL(url);
 
-        if (!validateURL(url)) {
+        } catch (error) {
 
             alert("Please enter a valid website URL.");
 
@@ -247,14 +274,30 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        const websites = getWebsites();
+        if (!["http:", "https:"].includes(parsedURL.protocol)) {
+
+            alert("Please enter a valid HTTP or HTTPS website URL.");
+
+            return;
+        }
 
 
-        // Prevent duplicate websites.
+        const websites = getData(WEBSITE_KEY);
+
+
+        // Check for duplicate website
 
         const alreadyExists = websites.some(function (website) {
 
-            return website.url.toLowerCase() === url.toLowerCase();
+            try {
+
+                return new URL(website.url).hostname.toLowerCase() ===
+                    parsedURL.hostname.toLowerCase();
+
+            } catch (error) {
+
+                return false;
+            }
         });
 
 
@@ -266,29 +309,46 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
+        // Create new website
+
         const newWebsite = {
 
             id: "website_" + Date.now(),
 
             name: name,
 
-            url: url,
+            url: parsedURL.href,
+
+            description: description,
 
             status: "Active",
 
             createdAt: new Date().toISOString()
-
         };
 
 
         websites.push(newWebsite);
 
-        saveWebsites(websites);
+
+        // Save website
+
+        saveData(WEBSITE_KEY, websites);
 
 
-        websiteForm.reset();
+        // Reset form
+
+        addWebsiteForm.reset();
+
+
+        // Refresh website table
 
         displayWebsites();
+
+
+        // Hide form after adding
+
+        addWebsiteSection.hidden = true;
+
 
         alert("Website added successfully!");
     }
@@ -309,7 +369,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        const websites = getWebsites();
+        const websites = getData(WEBSITE_KEY);
+
 
         const updatedWebsites = websites.filter(function (website) {
 
@@ -317,9 +378,12 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 
-        saveWebsites(updatedWebsites);
+        saveData(WEBSITE_KEY, updatedWebsites);
 
-        displayWebsites();
+
+        // Refresh table and statistics
+
+        displayWebsites(websiteSearch.value);
 
 
         alert("Website deleted successfully!");
@@ -330,31 +394,55 @@ document.addEventListener("DOMContentLoaded", function () {
     // 7. SEARCH WEBSITES
     // ==========================================
 
-    if (websiteSearch) {
+    websiteSearch.addEventListener("input", function () {
 
-        websiteSearch.addEventListener("input", function () {
-
-            displayWebsites(websiteSearch.value);
-        });
-    }
+        displayWebsites(websiteSearch.value);
+    });
 
 
     // ==========================================
-    // 8. EVENT LISTENERS
+    // 8. OPEN ADD WEBSITE FORM
     // ==========================================
 
-    if (websiteForm) {
+    openAddWebsiteBtn.addEventListener("click", function () {
 
-        websiteForm.addEventListener("submit", addWebsite);
-    }
+        addWebsiteSection.hidden = false;
+
+        websiteName.focus();
+    });
 
 
     // ==========================================
-    // 9. INITIALIZE PAGE
+    // 9. CANCEL ADD WEBSITE
     // ==========================================
+
+    cancelWebsiteBtn.addEventListener("click", function () {
+
+        addWebsiteForm.reset();
+
+        addWebsiteSection.hidden = true;
+    });
+
+
+    // ==========================================
+    // 10. FORM SUBMISSION
+    // ==========================================
+
+    addWebsiteForm.addEventListener("submit", addWebsite);
+
+
+    // ==========================================
+    // 11. INITIALIZE PAGE
+    // ==========================================
+
+    // Hide the form initially.
+
+    addWebsiteSection.hidden = true;
+
+    // Load existing websites.
 
     displayWebsites();
 
-    console.log("SEEK GRID Websites page loaded successfully!");
+    console.log("SEEK GRID Websites loaded successfully!");
 
 });
